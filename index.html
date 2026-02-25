@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tử Vi AI – Lập Lá Số & Luận Giải Tử Vi Đẩu Số</title>
+    <meta name="description"
+        content="Ứng dụng Tử Vi AI - Lập lá số Tử Vi Đẩu Số, luận giải vận mệnh bằng AI thông minh. Khám phá công danh, tình duyên, tài lộc." />
+    <meta property="og:title" content="Tử Vi AI – Lập Lá Số & Luận Giải" />
+    <meta property="og:description"
+        content="Tra cứu lá số Tử Vi Đẩu Số, hỏi thầy AI về vận mệnh. Có sẵn trên App Store." />
+    <meta property="og:image" content="og-image.png" />
+    <meta name="theme-color" content="#2c2218" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --ink: #2c2218;
+            --accent: #c0522b;
+            --gold: #c9922b;
+            --paper: #fdf8f0;
+            --card: #ffffff;
+            --sepia: #7a6a58;
+            --border: #e8ddd0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(253, 248, 240, 0.88);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5vw;
+            height: 60px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            font-size: 26px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--sepia);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: var(--ink);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 99px;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent) !important;
+            color: white !important;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5vw 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% -10%, rgba(192, 82, 43, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201, 146, 43, 0.08) 0%, transparent 60%);
+        }
+
+        .hero-ornament {
+            position: absolute;
+            font-size: 320px;
+            opacity: 0.035;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(192, 82, 43, 0.08);
+            border: 1px solid rgba(192, 82, 43, 0.2);
+            border-radius: 99px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 28px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 7vw, 72px);
+            line-height: 1.1;
+            color: var(--ink);
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--sepia);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--ink);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 99px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+            box-shadow: 0 8px 32px rgba(44, 34, 24, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(192, 82, 43, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--ink);
+            padding: 15px 28px;
+            border-radius: 99px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            border: 2px solid var(--border);
+            transition: 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Mock phone – PURE CSS */
+        .phone-wrap {
+            margin: 64px auto 0;
+            position: relative;
+            width: 230px;
+            animation: floatPhone 4s ease-in-out infinite;
+        }
+
+        @keyframes floatPhone {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .phone {
+            width: 230px;
+            height: 464px;
+            background: var(--ink);
+            border-radius: 38px;
+            padding: 14px 10px;
+            box-shadow:
+                0 40px 80px rgba(44, 34, 24, 0.35),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fdf8f0;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-top {
+            background: var(--ink);
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-notch {
+            width: 70px;
+            height: 16px;
+            background: var(--ink);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .phone-content {
+            padding: 10px 12px;
+        }
+
+        .phone-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 8px 0 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .phone-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .phone-cell {
+            background: white;
+            border-radius: 8px;
+            height: 64px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 0.5px solid #eee;
+        }
+
+        .phone-cell-star {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .phone-cell-name {
+            font-size: 7px;
+            color: var(--sepia);
+        }
+
+        .phone-radar {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #fff8f0, #fff);
+            border-radius: 8px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0.5px solid #eee;
+            color: var(--accent);
+            font-size: 28px;
+        }
+
+        /* ── FEATURES ── */
+        .section {
+            padding: 100px 5vw;
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 44px);
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 17px;
+            color: var(--sepia);
+            max-width: 540px;
+            margin: 0 auto 64px;
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(192, 82, 43, 0.04), transparent);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(44, 34, 24, 0.1);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(192, 82, 43, 0.25);
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--sepia);
+            line-height: 1.65;
+        }
+
+        /* ── PREMIUM ── */
+        .premium-section {
+            padding: 100px 5vw;
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-section::before {
+            content: '☯';
+            position: absolute;
+            font-size: 600px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .premium-section .section-label {
+            color: var(--gold);
+        }
+
+        .premium-section .section-title {
+            color: white;
+        }
+
+        .premium-section .section-sub {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .plans-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 32px 28px;
+            flex: 1;
+            min-width: 240px;
+            max-width: 300px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .plan-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .plan-card.featured {
+            border-color: var(--gold);
+            background: rgba(201, 146, 43, 0.1);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: white;
+        }
+
+        .plan-price span {
+            font-size: 16px;
+        }
+
+        .plan-period {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .plan-features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .plan-features li {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 6px 0;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .plan-features li::before {
+            content: '✦';
+            color: var(--gold);
+            flex-shrink: 0;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        /* ── FAQ ── */
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 22px 0;
+        }
+
+        .faq-item summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            color: var(--accent);
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .faq-item[open] summary::after {
+            content: '–';
+        }
+
+        .faq-item p {
+            font-size: 15px;
+            color: var(--sepia);
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.55);
+            padding: 48px 5vw 32px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer-links h4 {
+            font-size: 13px;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 24px auto 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo"><span>☯</span> Tử Vi AI</a>
+        <div class="nav-links">
+            <a href="#features">Tính năng</a>
+            <a href="#premium">Gói Premium</a>
+            <a href="#faq">Hỏi đáp</a>
+            <a href="#download" class="nav-cta">Tải Về</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-ornament">☯</div>
+        <div class="hero-inner">
+            <div class="hero-badge">✦ Tử Vi Đẩu Số &nbsp;×&nbsp; Trí Tuệ Nhân Tạo</div>
+            <h1>Khám Phá <em>Vận Mệnh</em><br />Của Riêng Bạn</h1>
+            <p>Lập lá số Tử Vi chính xác theo phương pháp cổ truyền. Hỏi thầy AI để hiểu công danh, tình duyên và tài
+                lộc của mình.</p>
+            <div class="hero-actions" id="download">
+                <a href="https://apps.apple.com" class="btn-primary" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                    </svg>
+                    Tải Trên App Store
+                </a>
+                <a href="#features" class="btn-secondary">Xem Tính Năng →</a>
+            </div>
+
+            <!-- CSS Phone Mockup -->
+            <div class="phone-wrap">
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-top">
+                            <div class="phone-notch"></div>
+                        </div>
+                        <div class="phone-content">
+                            <div class="phone-title">☯ TỬ VI AI</div>
+                            <div class="phone-grid">
+                                <div class="phone-cell">
+                                    <div class="phone-cell-star">Tử Vi</div>
+                                    <div class="phone-cell-name">MỆNH</div>
+                                </div>
+                                <div class="phone-cell">
+                                    <div class="phone-cell-star">Thái Dương</div>
+                                    <div class="phone-cell-name">TÀI BẠCH</div>
+                                </div>
+                                <div class="phone-radar">☯</div>
+                                <div class="phone-cell">
+                                    <div class="phone-cell-star">Thiên Đồng</div>
+                                    <div class="phone-cell-name">QUAN LỘC</div>
+                                </div>
+                                <div class="phone-cell">
+                                    <div class="phone-cell-star">Liêm Trinh</div>
+                                    <div class="phone-cell-name">PHU THÊ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+        <div class="section-label">Tính Năng Nổi Bật</div>
+        <h2 class="section-title">Tất Cả Những Gì Bạn Cần</h2>
+        <p class="section-sub">Từ lập lá số tự động đến hỏi AI chuyên gia — tất cả trong một ứng dụng nhỏ gọn.</p>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔮</div>
+                <h3>Lập Lá Số Tức Thì</h3>
+                <p>Chỉ cần nhập ngày, giờ sinh — hệ thống tự tính toán và hiển thị tinh bàn Tử Vi Đẩu Số đầy đủ 12 cung,
+                    108 sao trong vài giây.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">✨</div>
+                <h3>Hỏi Thầy AI</h3>
+                <p>Trò chuyện trực tiếp với AI được huấn luyện chuyên sâu về Tử Vi. Hỏi về tình duyên, sự nghiệp, tài
+                    lộc — nhận giải đáp tức thì.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">📊</div>
+                <h3>Biểu Đồ Ngũ Hành</h3>
+                <p>Radar chart trực quan hiển thị sức mạnh 5 ngũ hành trong lá số của bạn — Mộc, Hỏa, Thổ, Kim, Thủy.
+                </p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔒</div>
+                <h3>Riêng Tư Tuyệt Đối</h3>
+                <p>Mọi dữ liệu lá số lưu hoàn toàn trên thiết bị của bạn. Không cần đăng nhập. Không gửi thông tin nhạy
+                    cảm lên đám mây.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">📅</div>
+                <h3>Đại Vận & Tiểu Vận</h3>
+                <p>Phân tích chi tiết từng thời kỳ vận số theo năm và thập kỷ. Biết trước giai đoạn thuận lợi để chuẩn
+                    bị.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🌙</div>
+                <h3>Giao Diện Cổ Điển</h3>
+                <p>Thiết kế Á Đông thuần khiết, tông giấy cổ Sepia, font chữ serif sang trọng — mang lại cảm giác truyền
+                    thống chính hiệu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM -->
+    <section class="premium-section" id="premium">
+        <div class="section-label">Gói Cao Cấp</div>
+        <h2 class="section-title">Mở Khóa Toàn Bộ Tiềm Năng</h2>
+        <p class="section-sub" style="margin-bottom:48px;">Trải nghiệm đầy đủ sức mạnh của Tử Vi AI với Chat AI không
+            giới hạn và phân tích chuyên sâu.</p>
+        <div class="plans-grid">
+            <div class="plan-card reveal">
+                <div class="plan-name">GÓI THÁNG</div>
+                <div class="plan-price"><span>đ</span>XX.000</div>
+                <div class="plan-period">mỗi tháng</div>
+                <ul class="plan-features">
+                    <li>Chat AI không giới hạn</li>
+                    <li>Luận giải Đại Vận chi tiết</li>
+                    <li>Lưu nhiều lá số</li>
+                    <li>Không quảng cáo</li>
+                </ul>
+            </div>
+            <div class="plan-card featured reveal">
+                <div class="plan-badge">Tiết kiệm nhất ✦</div>
+                <div class="plan-name">GÓI NĂM</div>
+                <div class="plan-price"><span>đ</span>XX.000</div>
+                <div class="plan-period">mỗi năm · tiết kiệm ~40%</div>
+                <ul class="plan-features">
+                    <li>Chat AI không giới hạn</li>
+                    <li>Luận giải Đại Vận chi tiết</li>
+                    <li>Lưu nhiều lá số</li>
+                    <li>Không quảng cáo</li>
+                    <li>Ưu tiên tính năng mới</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top:32px; font-size:13px; color:rgba(255,255,255,0.35);">
+            Hủy bất cứ lúc nào · Thanh toán qua Apple App Store · Giao dịch bảo mật
+        </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="section-label">Hỏi &amp; Đáp</div>
+        <h2 class="section-title">Câu Hỏi Thường Gặp</h2>
+        <p class="section-sub">Chưa rõ điều gì? Chúng tôi giải đáp ngay bên dưới.</p>
+        <div class="faq-list">
+            <details class="faq-item reveal">
+                <summary>Tử Vi AI có cần tạo tài khoản không?</summary>
+                <p>Hoàn toàn không! Ứng dụng hoạt động theo mô hình khách ẩn danh. Bạn có thể lập lá số và dùng mọi tính
+                    năng miễn phí ngay sau khi tải về mà không cần đăng ký bất kỳ tài khoản nào.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Dữ liệu của tôi có được bảo mật không?</summary>
+                <p>Có. Toàn bộ thông tin ngày/giờ sinh và lá số được lưu trực tiếp trên thiết bị của bạn (local
+                    storage), không bao giờ gửi lên server của chúng tôi. Chỉ câu hỏi bạn chat với AI mới được gửi đến
+                    Google Gemini API để xử lý.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Gói Premium bao gồm những gì?</summary>
+                <p>Gói Premium bao gồm: Chat AI không giới hạn lượt hỏi mỗi ngày, luận giải Đại Vận và Tiểu Vận chi tiết
+                    từng năm, lưu nhiều lá số khác nhau, và trải nghiệm không quảng cáo.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Tôi có thể hủy đăng ký không?</summary>
+                <p>Hoàn toàn có thể. Bạn hủy bất cứ lúc nào trong Cài đặt → Apple ID → Đăng ký. Quyền lợi Premium vẫn
+                    còn hiệu lực đến hết kỳ đã thanh toán.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Phương pháp Tử Vi Đẩu Số trong ứng dụng có chính xác không?</summary>
+                <p>Chúng tôi áp dụng thuật toán Tử Vi Đẩu Số theo phương pháp cổ truyền với đầy đủ 108 sao và 12 cung.
+                    Tuy nhiên, kết quả mang tính chất tham khảo văn hóa và giải trí — không phải lời khuyên chuyên
+                    nghiệp về y tế hay tài chính.</p>
+            </details>
+            <details class="faq-item reveal">
+                <summary>Ứng dụng hỗ trợ những nền tảng nào?</summary>
+                <p>Hiện tại Tử Vi AI có trên iOS (iPhone &amp; iPad) với iOS 16.0 trở lên. Phiên bản Android đang trong
+                    kế hoạch phát triển.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo"><span>☯</span> Tử Vi AI</div>
+                <p>Ứng dụng lập lá số Tử Vi Đẩu Số và tư vấn vận mệnh bằng trí tuệ nhân tạo.</p>
+            </div>
+            <div class="footer-links">
+                <h4>TẢI VỀ</h4>
+                <a href="https://apps.apple.com" target="_blank">📱 App Store</a>
+            </div>
+            <div class="footer-links">
+                <h4>PHÁP LÝ</h4>
+                <a href="./privacy-policy.html">Chính Sách Bảo Mật</a>
+                <a href="./terms-of-use.html">Điều Khoản Sử Dụng</a>
+            </div>
+            <div class="footer-links">
+                <h4>LIÊN HỆ</h4>
+                <a href="mailto:support@tuvi-ai.app">support@tuvi-ai.app</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Tử Vi AI. All rights reserved.</span>
+            <span>Made with ♥ in Vietnam</span>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
